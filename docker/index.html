@@ -308,6 +308,87 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StaticWeb_github-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ovh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OVH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -343,6 +424,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Que es Docker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-compose-up-d-con-build-o-sin-el" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        docker compose up -d — ¿con --build o sin él?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -365,6 +463,30 @@
 <h1 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h1>
 <h2 id="que-es-docker">Que es Docker<a class="headerlink" href="#que-es-docker" title="Permanent link">&para;</a></h2>
 <p>Docker es un servicio para sistemas linux que nos permite instalar mas servicios y controlarlos mediante contenedores. Crear los servicios en contenedores nos da la libertad de poder trabajar con ellos sin ensuciar el sistema anfitrion de tu maquina.</p>
+<h3 id="docker-compose-up-d-con-build-o-sin-el"><code>docker compose up -d</code> — ¿con <code>--build</code> o sin él?<a class="headerlink" href="#docker-compose-up-d-con-build-o-sin-el" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Qué cambiaste</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El <strong>Dockerfile</strong> (paquetes pip, imagen base, etc.)</td>
+<td><code>docker compose up -d --build mkdocs-dev</code></td>
+</tr>
+<tr>
+<td>El <strong>docker-compose.yml</strong> (puertos, volúmenes, <code>command:</code>, nombres)</td>
+<td><code>docker compose up -d mkdocs-dev</code> (sin <code>--build</code>)</td>
+</tr>
+<tr>
+<td>Solo <code>.md</code> o <code>mkdocs.yml</code></td>
+<td>Nada — se reflejan solos vía volumen</td>
+</tr>
+</tbody>
+</table>
+<p>No hace falta <code>docker compose down</code> antes de <code>up</code> en ninguno de los dos casos — Compose detecta el cambio y recrea el contenedor automáticamente. Si el contenedor se eliminó manualmente, <code>up -d</code> simplemente lo vuelve a crear desde la imagen ya construida.</p>
 
 
 

@@ -308,6 +308,87 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StaticWeb_github-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ovh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OVH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -357,17 +438,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#poner-en-apartado-docker-imagen-vs-command-no-son-lo-mismo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        (poner en apartado docker) Imagen vs command: — no son lo mismo
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#el-docker-composeyml" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -375,23 +445,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="El docker-compose.yml">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#explicar-en-apartado-docker-docker-compose-up-d-con-build-o-sin-el" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        (explicar en apartado docker) docker compose up -d — ¿con --build o sin él?
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -564,17 +617,12 @@ Asignamos el mismo usuario mediante el cual se establezca la conexion ssh
 </tr>
 </tbody>
 </table>
-<p><strong>Por qué usar tu propio Dockerfile en lugar de la imagen <code>squidfunk/mkdocs-material</code>:</strong>
-- Control total sobre cuándo actualizar (no dependes de que un tercero publique una nueva imagen)
-- Base Debian (<code>slim</code>) en vez de Alpine → tienes <code>bash</code> disponible, más fácil de depurar
-- Mismo software final (MIT license), solo cambia quién construye la imagen</p>
-<hr />
-<h2 id="poner-en-apartado-docker-imagen-vs-command-no-son-lo-mismo">(poner en apartado docker) Imagen vs <code>command:</code> — no son lo mismo<a class="headerlink" href="#poner-en-apartado-docker-imagen-vs-command-no-son-lo-mismo" title="Permanent link">&para;</a></h2>
+<p><strong>Por qué usar tu propio Dockerfile en lugar de la imagen <code>squidfunk/mkdocs-material</code>:</strong></p>
 <ul>
-<li><strong>La imagen</strong> (<code>mkdocs-img</code>) se construye a partir del Dockerfile: sistema operativo base, Python, y los paquetes instalados con <code>pip install</code>. Es un paso independiente (<code>docker build</code> / <code>--build</code>).</li>
-<li><strong>El <code>command:</code></strong> del docker-compose solo indica <strong>qué ejecutar al arrancar el contenedor</strong>, sobrescribiendo (si está presente) el <code>CMD</code> del Dockerfile. Es una decisión que se toma al <strong>crear el contenedor</strong>, no al construir la imagen.</li>
+<li>Control total sobre cuándo actualizar (no dependes de que un tercero publique una nueva imagen)</li>
+<li>Base Debian (<code>slim</code>) en vez de Alpine → Tienes <code>bash</code> disponible, más fácil de depurar</li>
+<li>Mismo software final (MIT license), solo cambia quién construye la imagen</li>
 </ul>
-<p>Por eso, quitar o cambiar el <code>command:</code> del compose <strong>nunca</strong> requiere <code>--build</code> — la imagen no se ve afectada en absoluto por ese cambio.</p>
 <hr />
 <h2 id="el-docker-composeyml">El docker-compose.yml<a class="headerlink" href="#el-docker-composeyml" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
@@ -596,30 +644,6 @@ Asignamos el mismo usuario mediante el cual se establezca la conexion ssh
 <li>Sin <code>command:</code> → el contenedor usa el <code>CMD</code> del Dockerfile tal cual (<code>mkdocs serve -a 0.0.0.0:8000</code>)</li>
 <li><code>restart: unless-stopped</code> → el contenedor se relanza solo si se cae o si reinicias la Raspberry</li>
 </ul>
-<h3 id="explicar-en-apartado-docker-docker-compose-up-d-con-build-o-sin-el">(explicar en apartado docker) <code>docker compose up -d</code> — ¿con <code>--build</code> o sin él?<a class="headerlink" href="#explicar-en-apartado-docker-docker-compose-up-d-con-build-o-sin-el" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Qué cambiaste</th>
-<th>Comando</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>El <strong>Dockerfile</strong> (paquetes pip, imagen base, etc.)</td>
-<td><code>docker compose up -d --build mkdocs-dev</code></td>
-</tr>
-<tr>
-<td>El <strong>docker-compose.yml</strong> (puertos, volúmenes, <code>command:</code>, nombres)</td>
-<td><code>docker compose up -d mkdocs-dev</code> (sin <code>--build</code>)</td>
-</tr>
-<tr>
-<td>Solo <code>.md</code> o <code>mkdocs.yml</code></td>
-<td>Nada — se reflejan solos vía volumen</td>
-</tr>
-</tbody>
-</table>
-<p>No hace falta <code>docker compose down</code> antes de <code>up</code> en ninguno de los dos casos — Compose detecta el cambio y recrea el contenedor automáticamente. Si el contenedor se eliminó manualmente, <code>up -d</code> simplemente lo vuelve a crear desde la imagen ya construida.</p>
 <hr />
 <h2 id="generar-el-html-final-el-build">Generar el HTML final (el <code>build</code>)<a class="headerlink" href="#generar-el-html-final-el-build" title="Permanent link">&para;</a></h2>
 <p><code>mkdocs serve</code> renderiza cada cambio en tus archivos .md y lo muestra via HTML, solo en tu red local (ip_privada:8087).</p>
