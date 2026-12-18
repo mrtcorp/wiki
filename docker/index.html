@@ -400,18 +400,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#docker-run-y-docker-compose" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Docker run y docker compose
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Docker run y docker compose">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#docker-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -421,9 +409,26 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opciones
+      
+    </span>
+  </a>
   
 </li>
       
@@ -474,14 +479,10 @@
 
 <h1 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h1>
 <h2 id="que-es-docker">Que es Docker<a class="headerlink" href="#que-es-docker" title="Permanent link">&para;</a></h2>
-<p>Docker es un servicio para sistemas linux que nos permite instalar más servicios y controlarlos mediante contenedores. </p>
-<p>Ventajas de utilizar docker:</p>
-<ul>
-<li>Nos da la libertad de tener servicios sin ensuciar el sistema anfitrion de tu maquina.</li>
-</ul>
-<h2 id="docker-run-y-docker-compose">Docker run y docker compose<a class="headerlink" href="#docker-run-y-docker-compose" title="Permanent link">&para;</a></h2>
-<p>Tenemos 2 maneras de crear un contenedor: mediante run o compose</p>
-<h3 id="docker-run">Docker run<a class="headerlink" href="#docker-run" title="Permanent link">&para;</a></h3>
+<p>Docker es un sistema de codigo abierto para entornos linux que nos permite desplegar servicios en contenedores aislados y livianos Estos contenedores se pueden levantar y eliminar sin ensuciar el sistema. </p>
+<p>Para levantar un contenedor necesitamos un motor de docker, una configuracion del contenedor (docker run/compose) y una imagen. </p>
+<p>En <a href="https://hub.docker.com/">dockerhub</a> encontramos las imagenes y documentacion tecnica de la mayoria de aplicaciones disponibles. </p>
+<h2 id="docker-run">Docker run<a class="headerlink" href="#docker-run" title="Permanent link">&para;</a></h2>
 <p>Docker run consiste en levantar un contenedor mediante un comando el cual contiene todos los datos y opciones necesarios para levantar el contenedor</p>
 <p>Ejemplo:</p>
 <div class="highlight"><pre><span></span><code>docker run -d \
@@ -492,6 +493,169 @@
   -v /media:/media \
   --net=host jellyfin/jellyfin:latest 
 </code></pre></div>
+<h2 id="docker-compose">Docker compose<a class="headerlink" href="#docker-compose" title="Permanent link">&para;</a></h2>
+<p>Docker compose consiste en un documento (docker compose.yml) en el cual definimos toda la configuracion de nuestros contenedores.</p>
+<p>La diferencia con docker run es que no es un comando, es un archivo en el cual podemos hacer cambios para ir adaptando el contenedor a nuestras necesidades.</p>
+<p>Ejemplo:</p>
+<div class="highlight"><pre><span></span><code>services:
+  db:
+    image: mariadb:13.0
+    container_name: mariadb
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: **********
+      MARIADB_DATABASE: usuarios
+      MARIADB_USER: pepito
+      MARIADB_PASSWORD: *************
+    volumes:
+      - /srv/docker/mariadb:/var/lib/mysql
+    networks:
+      - pepito_net
+</code></pre></div>
+<h2 id="opciones">Opciones<a class="headerlink" href="#opciones" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><code>docker run</code></th>
+<th style="text-align: left;"><code>docker-compose.yml</code></th>
+<th style="text-align: left;">Explicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--name</code></td>
+<td style="text-align: left;"><code>container_name:</code></td>
+<td style="text-align: left;">Define un nombre personalizado y fijo para el contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;imagen&gt;:&lt;tag&gt;</code></td>
+<td style="text-align: left;"><code>image: &lt;imagen&gt;:&lt;tag&gt;</code></td>
+<td style="text-align: left;">Especifica el nombre de la imagen (imagen) y la versión (tag) que se usará para crear el contenedor. La parte de docker run es el nombre directamente sin la opcion image y va al final del comando</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-d</code></td>
+<td style="text-align: left;"><em>(Por defecto en <code>docker compose up -d</code>)</em></td>
+<td style="text-align: left;">Ejecuta el contenedor en segundo plano (<em>detached mode</em>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--restart</code></td>
+<td style="text-align: left;"><code>restart:</code></td>
+<td style="text-align: left;">Define la política de reinicio automático (<code>no</code>, <code>always</code>, <code>unless-stopped</code>, <code>on-failure</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-p &lt;host&gt;:&lt;contenedor&gt;</code></td>
+<td style="text-align: left;"><code>ports:</code><br>&nbsp;&nbsp;<code>- "&lt;host&gt;:&lt;contenedor&gt;"</code></td>
+<td style="text-align: left;">Publica y mapea un puerto del equipo anfitrión hacia un puerto interno del contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--expose &lt;puerto&gt;</code></td>
+<td style="text-align: left;"><code>expose:</code><br>&nbsp;&nbsp;<code>- "&lt;puerto&gt;"</code></td>
+<td style="text-align: left;">Documenta y expone un puerto solo hacia otros contenedores en la misma red interna, sin publicarlo al anfitrión.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-v &lt;origen&gt;:&lt;destino&gt;</code></td>
+<td style="text-align: left;"><code>volumes:</code><br>&nbsp;&nbsp;<code>- &lt;origen&gt;:&lt;destino&gt;</code></td>
+<td style="text-align: left;">Monta un volumen o una ruta local del anfitrión (<em>bind mount</em>) dentro del contenedor para persistir datos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-v &lt;origen&gt;:&lt;destino&gt;:ro</code></td>
+<td style="text-align: left;"><code>volumes:</code><br>&nbsp;&nbsp;<code>- &lt;origen&gt;:&lt;destino&gt;:ro</code></td>
+<td style="text-align: left;">Monta el volumen o carpeta en modo de solo lectura (<em>read-only</em>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-e VAR=valor</code></td>
+<td style="text-align: left;"><code>environment:</code><br>&nbsp;&nbsp;<code>- VAR=valor</code> <em>(o <code>VAR: valor</code>)</em></td>
+<td style="text-align: left;">Define variables de entorno dentro del contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--env-file &lt;archivo&gt;</code></td>
+<td style="text-align: left;"><code>env_file:</code><br>&nbsp;&nbsp;<code>- &lt;archivo&gt;</code></td>
+<td style="text-align: left;">Carga múltiples variables de entorno desde un archivo externo (por ejemplo, <code>.env</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--network &lt;red&gt;</code></td>
+<td style="text-align: left;"><code>networks:</code><br>&nbsp;&nbsp;<code>- &lt;red&gt;</code></td>
+<td style="text-align: left;">Conecta el contenedor a una red de Docker específica.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--hostname &lt;nombre&gt;</code></td>
+<td style="text-align: left;"><code>hostname: &lt;nombre&gt;</code></td>
+<td style="text-align: left;">Establece el nombre de host interno dentro del contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-u &lt;uid&gt;:&lt;gid&gt;</code></td>
+<td style="text-align: left;"><code>user: "&lt;uid&gt;:&lt;gid&gt;"</code></td>
+<td style="text-align: left;">Indica el usuario y grupo con los que se ejecutarán los procesos dentro del contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-w &lt;ruta&gt;</code></td>
+<td style="text-align: left;"><code>working_dir: &lt;ruta&gt;</code></td>
+<td style="text-align: left;">Define el directorio de trabajo por defecto al iniciar el contenedor o ejecutar comandos en él.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--privileged</code></td>
+<td style="text-align: left;"><code>privileged: true</code></td>
+<td style="text-align: left;">Otorga privilegios extendidos al contenedor sobre el hardware y kernel del anfitrión.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--cap-add &lt;cap&gt;</code></td>
+<td style="text-align: left;"><code>cap_add:</code><br>&nbsp;&nbsp;<code>- &lt;cap&gt;</code></td>
+<td style="text-align: left;">Añade capacidades específicas del kernel de Linux (por ejemplo, <code>NET_ADMIN</code>) sin usar <code>--privileged</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--device &lt;host&gt;:&lt;cont&gt;</code></td>
+<td style="text-align: left;"><code>devices:</code><br>&nbsp;&nbsp;<code>- "&lt;host&gt;:&lt;cont&gt;"</code></td>
+<td style="text-align: left;">Mapea dispositivos físicos del anfitrión (como puertos USB, <code>/dev/dri</code>, etc.) dentro del contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--memory &lt;límite&gt;</code></td>
+<td style="text-align: left;"><code>mem_limit: &lt;límite&gt;</code> <em>(o en <code>deploy.resources</code>)</em></td>
+<td style="text-align: left;">Limita la cantidad máxima de memoria RAM que puede consumir el contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--cpus &lt;número&gt;</code></td>
+<td style="text-align: left;"><code>cpus: &lt;número&gt;</code> <em>(o en <code>deploy.resources</code>)</em></td>
+<td style="text-align: left;">Limita la cantidad máxima de núcleos de CPU que puede usar el contenedor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--label &lt;clave&gt;=&lt;valor&gt;</code></td>
+<td style="text-align: left;"><code>labels:</code><br>&nbsp;&nbsp;<code>- "&lt;clave&gt;=&lt;valor&gt;"</code></td>
+<td style="text-align: left;">Añade metadatos al contenedor (muy usado por proxies inversos como Traefik o herramientas de monitorización).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--health-cmd &lt;comando&gt;</code></td>
+<td style="text-align: left;"><code>healthcheck:</code><br>&nbsp;&nbsp;<code>test: ["CMD", ...]</code></td>
+<td style="text-align: left;">Define una comprobación periódica para verificar si la aplicación dentro del contenedor está operativa.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-i -t</code></td>
+<td style="text-align: left;"><code>stdin_open: true</code><br><code>tty: true</code></td>
+<td style="text-align: left;">Mantiene abierta la entrada estándar (<code>-i</code>) y asigna una terminal interactiva (<code>-t</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--entrypoint &lt;cmd&gt;</code></td>
+<td style="text-align: left;"><code>entrypoint: &lt;cmd&gt;</code></td>
+<td style="text-align: left;">Sobrescribe el punto de entrada por defecto definido en la imagen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;comando final&gt;</code></td>
+<td style="text-align: left;"><code>command: &lt;cmd&gt;</code></td>
+<td style="text-align: left;">Sobrescribe el comando por defecto que ejecuta la imagen al arrancar.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--read-only</code></td>
+<td style="text-align: left;"><code>read_only: true</code></td>
+<td style="text-align: left;">Monta el sistema de archivos raíz del contenedor en modo de solo lectura por seguridad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--rm</code></td>
+<td style="text-align: left;"><em>(Se gestiona con <code>docker compose down</code> o <code>run --rm</code>)</em></td>
+<td style="text-align: left;">Elimina automáticamente el contenedor en cuanto se detiene.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="dockerfile">Dockerfile<a class="headerlink" href="#dockerfile" title="Permanent link">&para;</a></h2>
 <h3 id="docker-compose-up-d-con-build-o-sin-el"><code>docker compose up -d</code> — ¿con <code>--build</code> o sin él?<a class="headerlink" href="#docker-compose-up-d-con-build-o-sin-el" title="Permanent link">&para;</a></h3>
 <table>
