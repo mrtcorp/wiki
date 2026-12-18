@@ -261,33 +261,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../hardware/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Hardware
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../servicios/" class="md-nav__link">
         
   
@@ -424,7 +397,46 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Que es Docker">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docker-run-y-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker run y docker compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Docker run y docker compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dockerfile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dockerfile">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -462,7 +474,25 @@
 
 <h1 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h1>
 <h2 id="que-es-docker">Que es Docker<a class="headerlink" href="#que-es-docker" title="Permanent link">&para;</a></h2>
-<p>Docker es un servicio para sistemas linux que nos permite instalar mas servicios y controlarlos mediante contenedores. Crear los servicios en contenedores nos da la libertad de poder trabajar con ellos sin ensuciar el sistema anfitrion de tu maquina.</p>
+<p>Docker es un servicio para sistemas linux que nos permite instalar más servicios y controlarlos mediante contenedores. </p>
+<p>Ventajas de utilizar docker:</p>
+<ul>
+<li>Nos da la libertad de tener servicios sin ensuciar el sistema anfitrion de tu maquina.</li>
+</ul>
+<h2 id="docker-run-y-docker-compose">Docker run y docker compose<a class="headerlink" href="#docker-run-y-docker-compose" title="Permanent link">&para;</a></h2>
+<p>Tenemos 2 maneras de crear un contenedor: mediante run o compose</p>
+<h3 id="docker-run">Docker run<a class="headerlink" href="#docker-run" title="Permanent link">&para;</a></h3>
+<p>Docker run consiste en levantar un contenedor mediante un comando el cual contiene todos los datos y opciones necesarios para levantar el contenedor</p>
+<p>Ejemplo:</p>
+<div class="highlight"><pre><span></span><code>docker run -d \
+  --name jellyfin \
+  --restart unless-stopped \
+  -v /srv/jellyfin/config:/config \
+  -v /srv/jellyfin/cache:/cache \
+  -v /media:/media \
+  --net=host jellyfin/jellyfin:latest 
+</code></pre></div>
+<h2 id="dockerfile">Dockerfile<a class="headerlink" href="#dockerfile" title="Permanent link">&para;</a></h2>
 <h3 id="docker-compose-up-d-con-build-o-sin-el"><code>docker compose up -d</code> — ¿con <code>--build</code> o sin él?<a class="headerlink" href="#docker-compose-up-d-con-build-o-sin-el" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
